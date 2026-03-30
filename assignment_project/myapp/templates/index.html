@@ -1,0 +1,45 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="card glass-card p-4 p-md-5 animate__animated animate__fadeIn">
+    <div class="row align-items-center mb-4">
+        <div class="col">
+            <h2 class="fw-bold mb-1"><i class="fa-solid fa-database text-primary me-2"></i> ฐานข้อมูลประชากร</h2>
+            <p class="text-muted mb-0">จัดการรายชื่อประชากรในระบบได้อย่างรวดเร็ว</p>
+        </div>
+        <div class="col-auto text-end">
+            <a href="/form/" class="btn btn-primary btn-modern"><i class="fa-solid fa-plus me-2"></i>เพิ่มข้อมูลใหม่</a>
+        </div>
+    </div>
+    <div class="table-responsive mt-2">
+        <table class="table table-hover align-middle border-0">
+            <thead>
+                <tr class="text-muted small text-uppercase">
+                    <th class="ps-3 border-0">ลำดับ</th>
+                    <th class="border-0">ชื่อ-นามสกุล</th>
+                    <th class="border-0">อายุ</th>
+                    <th class="border-0">วันที่บันทึก</th>
+                    <th class="text-center border-0">การจัดการ</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for person in all_person %}
+                <tr>
+                    <td class="ps-3"><span class="text-secondary fw-bold">#{{ person.id }}</span></td>
+                    <td class="fw-bold text-dark">{{ person.name }}</td>
+                    <td><span class="badge badge-age rounded-pill px-3">{{ person.age }} ปี</span></td>
+                    <td class="text-muted small">{{ person.date_added|date:"d M Y" }}</td>
+                    <td class="text-center">
+                        <div class="btn-group shadow-sm rounded-3">
+                            <a href="/edit/{{ person.id }}/" class="btn btn-white border btn-sm px-3" title="แก้ไข"><i class="fa-solid fa-pen-to-square text-warning"></i></a>
+                            <a href="/delete/{{ person.id }}/" class="btn btn-white border btn-sm px-3" onclick="return confirm('คุณแน่ใจหรือไม่ว่าต้องการลบข้อมูลนี้?')" title="ลบ"><i class="fa-solid fa-trash-can text-danger"></i></a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center py-5 text-muted">ไม่พบข้อมูลในระบบ กดปุ่มด้านบนเพื่อเพิ่มข้อมูล</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
