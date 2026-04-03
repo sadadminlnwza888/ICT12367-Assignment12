@@ -1,42 +1,90 @@
 {% extends 'layout.html' %}
 {% block content %}
-<div class="card glass-card p-4 p-md-5 animate__animated animate__fadeIn">
-    <div class="row align-items-center mb-4">
-        <div class="col">
-            <h2 class="fw-bold mb-1"><i class="fa-solid fa-database text-primary me-2"></i> ฐานข้อมูลประชากร</h2>
-            <p class="text-muted mb-0">จัดการรายชื่อประชากรในระบบได้อย่างรวดเร็ว</p>
-        </div>
-        <div class="col-auto text-end">
-            <a href="/form/" class="btn btn-primary btn-modern"><i class="fa-solid fa-plus me-2"></i>เพิ่มข้อมูลใหม่</a>
+<!-- Header -->
+<div class="text-center mb-5">
+    <span class="badge-teal d-inline-block mb-3">CRUD Operations</span>
+    <h2 class="fw-bold gradient-text" style="font-size: 2.2rem;">Population Database</h2>
+    <p class="text-secondary mt-2">Manage population records — add, edit, and delete entries</p>
+</div>
+
+<!-- Stats -->
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="glass-card p-4 text-center">
+            <i class="bi bi-people-fill fs-1" style="color: #14b8a6;"></i>
+            <h3 class="fw-bold text-white mt-2">{{ all_person|length }}</h3>
+            <p class="text-secondary mb-0 small">Total Records</p>
         </div>
     </div>
-    <div class="table-responsive mt-2">
-        <table class="table table-hover align-middle border-0">
+    <div class="col-md-4">
+        <div class="glass-card p-4 text-center">
+            <i class="bi bi-pencil-square fs-1" style="color: #f59e0b;"></i>
+            <h3 class="fw-bold text-white mt-2">CRUD</h3>
+            <p class="text-secondary mb-0 small">Full Operations</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-card p-4 text-center">
+            <i class="bi bi-shield-fill-check fs-1" style="color: #10b981;"></i>
+            <h3 class="fw-bold text-white mt-2">Secured</h3>
+            <p class="text-secondary mb-0 small">CSRF Protected</p>
+        </div>
+    </div>
+</div>
+
+<!-- Data Table -->
+<div class="glass-card overflow-hidden">
+    <div class="p-4 d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, rgba(15,118,110,0.3), rgba(20,184,166,0.1));">
+        <h5 class="mb-0 fw-bold text-white"><i class="bi bi-table me-2"></i> Population Records</h5>
+        <a href="/form/" class="btn btn-sm rounded-pill px-3 fw-bold text-white" style="background: linear-gradient(135deg, #0f766e, #14b8a6);">
+            <i class="bi bi-plus-lg me-1"></i> Add New
+        </a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-dark-custom align-middle mb-0">
             <thead>
-                <tr class="text-muted small text-uppercase">
-                    <th class="ps-3 border-0">ลำดับ</th>
-                    <th class="border-0">ชื่อ-นามสกุล</th>
-                    <th class="border-0">อายุ</th>
-                    <th class="border-0">วันที่บันทึก</th>
-                    <th class="text-center border-0">การจัดการ</th>
+                <tr>
+                    <th class="ps-4">ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Date Added</th>
+                    <th class="text-center">Actions</th>
                 </tr>
             </thead>
             <tbody>
                 {% for person in all_person %}
                 <tr>
-                    <td class="ps-3"><span class="text-secondary fw-bold">#{{ person.id }}</span></td>
-                    <td class="fw-bold text-dark">{{ person.name }}</td>
-                    <td><span class="badge badge-age rounded-pill px-3">{{ person.age }} ปี</span></td>
-                    <td class="text-muted small">{{ person.date_added|date:"d M Y" }}</td>
+                    <td class="ps-4">
+                        <span class="badge rounded-pill" style="background: rgba(20,184,166,0.2); color: #14b8a6;">#{{ person.id }}</span>
+                    </td>
+                    <td class="fw-medium text-white">
+                        <i class="bi bi-person-circle me-2" style="color: #14b8a6;"></i>{{ person.name }}
+                    </td>
+                    <td>
+                        <span class="badge rounded-pill px-3" style="background: rgba(255,255,255,0.08); color: #94a3b8;">{{ person.age }} yrs</span>
+                    </td>
+                    <td class="small">
+                        <i class="bi bi-calendar3 me-1" style="color: #475569;"></i>{{ person.date_added|date:"d M Y" }}
+                    </td>
                     <td class="text-center">
-                        <div class="btn-group shadow-sm rounded-3">
-                            <a href="/edit/{{ person.id }}/" class="btn btn-white border btn-sm px-3" title="แก้ไข"><i class="fa-solid fa-pen-to-square text-warning"></i></a>
-                            <a href="/delete/{{ person.id }}/" class="btn btn-white border btn-sm px-3" onclick="return confirm('คุณแน่ใจหรือไม่ว่าต้องการลบข้อมูลนี้?')" title="ลบ"><i class="fa-solid fa-trash-can text-danger"></i></a>
-                        </div>
+                        <a href="/edit/{{ person.id }}/" class="btn-action btn-action-edit me-1" title="Edit">
+                            <i class="bi bi-pencil-square"></i>
+                        </a>
+                        <a href="/delete/{{ person.id }}/" class="btn-action btn-action-delete" title="Delete" onclick="return confirm('Are you sure you want to delete this record?')">
+                            <i class="bi bi-trash3"></i>
+                        </a>
                     </td>
                 </tr>
                 {% empty %}
-                <tr><td colspan="5" class="text-center py-5 text-muted">ไม่พบข้อมูลในระบบ กดปุ่มด้านบนเพื่อเพิ่มข้อมูล</td></tr>
+                <tr>
+                    <td colspan="5" class="text-center py-5">
+                        <i class="bi bi-inbox fs-1 d-block mb-3" style="color: #475569;"></i>
+                        <p class="text-secondary mb-3">No records found</p>
+                        <a href="/form/" class="btn btn-sm rounded-pill px-4 text-white" style="background: linear-gradient(135deg, #0f766e, #14b8a6);">
+                            <i class="bi bi-plus-lg me-1"></i> Add First Record
+                        </a>
+                    </td>
+                </tr>
                 {% endfor %}
             </tbody>
         </table>

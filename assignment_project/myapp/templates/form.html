@@ -1,30 +1,44 @@
 {% extends 'layout.html' %}
 {% block content %}
 <div class="row justify-content-center">
-    <div class="col-lg-5">
-        <div class="card glass-card p-4 p-md-5">
-            <div class="text-center mb-4">
-                <div class="bg-primary bg-opacity-10 text-primary d-inline-block p-3 rounded-circle mb-3">
-                    <i class="fa-solid fa-user-plus fa-2x"></i>
-                </div>
-                <h3 class="fw-bold">ลงทะเบียนประชากร</h3>
-                <p class="text-muted small">กรอกข้อมูลเพื่อบันทึกลงในระบบ</p>
+    <div class="col-lg-5 col-md-7">
+        <div class="text-center mb-4">
+            <span class="badge-teal d-inline-block mb-3">New Entry</span>
+            <h2 class="fw-bold gradient-text">Add Population Record</h2>
+        </div>
+
+        <div class="glass-card overflow-hidden">
+            <div class="p-4 text-center" style="background: linear-gradient(135deg, rgba(15,118,110,0.4), rgba(20,184,166,0.15));">
+                <i class="bi bi-person-plus-fill fs-1" style="color: #14b8a6;"></i>
+                <h4 class="mb-0 fw-bold text-white mt-2">Registration Form</h4>
+                <p class="mb-0 text-secondary small mt-1">Fill in all required fields</p>
             </div>
-            <form method="post">
-                {% csrf_token %}
-                <div class="mb-3">
-                    <label class="form-label fw-bold small text-uppercase">ชื่อ-นามสกุล</label>
-                    <input type="text" name="name" class="form-control form-control-lg border-0 bg-light" placeholder="ระบุชื่อจริงและนามสกุล" required>
-                </div>
-                <div class="mb-4">
-                    <label class="form-label fw-bold small text-uppercase">อายุ</label>
-                    <input type="number" name="age" class="form-control form-control-lg border-0 bg-light" placeholder="ระบุอายุเป็นตัวเลข" required>
-                </div>
-                <div class="d-grid gap-2 mt-2">
-                    <button type="submit" class="btn btn-primary btn-modern fw-bold">ยืนยันการลงทะเบียน</button>
-                    <a href="/" class="btn btn-link text-decoration-none text-muted">กลับหน้าหลัก</a>
-                </div>
-            </form>
+
+            <div class="p-4 p-md-5">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-4">
+                        <label class="form-label">
+                            <i class="bi bi-person me-1" style="color: #14b8a6;"></i> Full Name
+                        </label>
+                        <input type="text" name="name" class="form-control form-control-lg" placeholder="Enter full name" required>
+                    </div>
+                    <div class="mb-5">
+                        <label class="form-label">
+                            <i class="bi bi-calendar-event me-1" style="color: #14b8a6;"></i> Age
+                        </label>
+                        <input type="number" name="age" class="form-control form-control-lg" placeholder="Enter age" min="1" max="150" required>
+                    </div>
+                    <div class="d-grid gap-3">
+                        <button type="submit" class="btn btn-lg rounded-pill fw-bold text-white" style="background: linear-gradient(135deg, #0f766e, #14b8a6);">
+                            <i class="bi bi-check2-circle me-1"></i> Save Record
+                        </button>
+                        <a href="/" class="btn btn-lg rounded-pill fw-medium text-center" style="border: 1px solid rgba(255,255,255,0.12); color: #94a3b8;">
+                            <i class="bi bi-arrow-left me-1"></i> Back to List
+                        </a>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 </div>

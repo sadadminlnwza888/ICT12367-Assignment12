@@ -3,32 +3,225 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบจัดการประชากร | 68103144</title>
+    <title>Population Management | 68043407</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
-        :root { --primary-color: #6366f1; --secondary-color: #4f46e5; }
-        body { font-family: 'Prompt', sans-serif; background-color: #f8fafc; color: #1e293b; }
-        .glass-card { background: white; border: none; border-radius: 1.5rem; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1); }
-        .btn-modern { border-radius: 12px; padding: 10px 24px; font-weight: 600; transition: all 0.3s; }
-        .btn-modern:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-        .nav-brand { font-weight: 700; color: var(--primary-color) !important; letter-spacing: -0.5px; }
-        .table thead { background-color: #f1f5f9; }
-        .badge-age { background-color: #e2e8f0; color: #475569; font-weight: 600; }
+        :root {
+            --primary: #0f766e;
+            --accent: #14b8a6;
+            --dark: #0f172a;
+            --darker: #020617;
+            --glass: rgba(255,255,255,0.08);
+            --glass-border: rgba(255,255,255,0.12);
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background: var(--darker);
+            color: #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .navbar-custom .navbar-brand {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #fff;
+        }
+        .navbar-custom .nav-link {
+            color: rgba(255,255,255,0.7);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            padding: 8px 16px !important;
+        }
+        .navbar-custom .nav-link:hover {
+            color: #fff;
+            background: var(--glass);
+        }
+        .btn-nav-cta {
+            background: linear-gradient(135deg, var(--primary), var(--accent)) !important;
+            color: #fff !important;
+            border: none !important;
+            font-weight: 600 !important;
+            padding: 8px 24px !important;
+            border-radius: 50px !important;
+            transition: all 0.3s ease !important;
+        }
+        .btn-nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(15, 118, 110, 0.4) !important;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            transition: all 0.4s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(20, 184, 166, 0.3);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3), 0 0 30px rgba(20, 184, 166, 0.08);
+        }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #14b8a6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Glow dot */
+        .glow-dot {
+            width: 8px; height: 8px;
+            background: #14b8a6;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse-glow 2s infinite;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 4px #14b8a6; }
+            50% { box-shadow: 0 0 16px #14b8a6, 0 0 30px rgba(20,184,166,0.3); }
+        }
+
+        main { flex: 1; }
+
+        /* Table */
+        .table-dark-custom { background: transparent; color: #e2e8f0; }
+        .table-dark-custom thead { background: rgba(15, 118, 110, 0.3); }
+        .table-dark-custom thead th { color: #99f6e4; border: none; padding: 14px 16px; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .table-dark-custom tbody tr { border-bottom: 1px solid var(--glass-border); transition: background 0.3s; }
+        .table-dark-custom tbody tr:hover { background: var(--glass); }
+        .table-dark-custom td { padding: 12px 16px; border: none; color: #cbd5e1; vertical-align: middle; }
+
+        /* Form */
+        .form-control, .form-select {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            color: #e2e8f0;
+            border-radius: 12px;
+            padding: 12px 16px;
+        }
+        .form-control:focus, .form-select:focus {
+            background: rgba(255,255,255,0.08);
+            border-color: var(--accent);
+            color: #e2e8f0;
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2);
+        }
+        .form-control::placeholder { color: #64748b; }
+        .form-label { color: #94a3b8; font-weight: 500; }
+
+        /* Badge */
+        .badge-teal {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff; padding: 5px 14px; border-radius: 50px; font-weight: 500; font-size: 0.8rem;
+        }
+
+        /* Action buttons */
+        .btn-action {
+            width: 36px; height: 36px;
+            display: inline-flex; align-items: center; justify-content: center;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            color: #94a3b8;
+            transition: all 0.3s;
+        }
+        .btn-action:hover { transform: translateY(-2px); }
+        .btn-action-edit:hover { background: rgba(245,158,11,0.2); border-color: #f59e0b; color: #f59e0b; }
+        .btn-action-delete:hover { background: rgba(239,68,68,0.2); border-color: #ef4444; color: #ef4444; }
+
+        /* Footer */
+        .footer-custom {
+            background: var(--dark);
+            border-top: 1px solid var(--glass-border);
+            color: #94a3b8;
+            padding: 30px 0;
+            margin-top: auto;
+        }
+        .footer-social a {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 38px; height: 38px; border-radius: 10px;
+            background: var(--glass); border: 1px solid var(--glass-border);
+            color: #94a3b8; text-decoration: none; transition: all 0.3s;
+        }
+        .footer-social a:hover { background: var(--primary); border-color: var(--primary); color: #fff; transform: translateY(-3px); }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--darker); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-light bg-white border-bottom mb-5 py-3">
+
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top py-3">
         <div class="container">
-            <a class="navbar-brand nav-brand" href="/">
-                <i class="fa-solid fa-users-viewfinder me-2"></i> POPULATION SYSTEM
+            <a class="navbar-brand" href="/">
+                <span class="glow-dot me-2"></span>Population System
             </a>
-            <span class="text-muted d-none d-md-inline">ผู้จัดทำ: ชินภัทร บุญยศ (68103144)</span>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-2 align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="bi bi-people me-1"></i> Records</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn-nav-cta" href="/form/">
+                            <i class="bi bi-person-plus-fill me-1"></i> Add New
+                        </a>
+                    </li>
+                    <li class="nav-item ms-3 d-none d-md-block">
+                        <span class="text-secondary small">by วรพัธน์ ด้วงแก้ว (68043407)</span>
+                    </li>
+                </ul>
+            </div>
         </div>
     </nav>
-    <div class="container pb-5">
-        {% block content %}{% endblock %}
-    </div>
+
+    <main class="py-5">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="row align-items-center gy-3">
+                <div class="col-md-6 text-center text-md-start">
+                    <span class="glow-dot me-2"></span>
+                    <strong class="text-white">ICT12367 SPU</strong>
+                    <span class="ms-2 small">| Web Application Framework</span>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <div class="footer-social d-inline-flex gap-2">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-github"></i></a>
+                        <a href="#"><i class="bi bi-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-3 border-secondary">
+            <div class="text-center small">
+                &copy; 2024 ICT12367 SPU | Developed by <strong class="gradient-text">วรพัธน์ ด้วงแก้ว</strong> | Student ID: 68043407
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
